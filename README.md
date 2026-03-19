@@ -1,115 +1,60 @@
-# openclaw-16mbti
+# openclaw-16mbti-github-release
 
-一个面向 OpenClaw 的 16 型人格视角切换 Skill，用于按指定人格风格输出、自动推荐合适视角，或对比不同人格的分析路径。
+`openclaw-16mbti-github-release` 是一个面向 OpenClaw / LLM 场景的 16 型人格风格 Skill。
 
-## 项目简介
+它的重点不是“做人格测试”，而是把 16 种常见 MBTI 风格抽象成一组可调用的提示词角色包，让模型在相同任务下切换表达方式、分析偏好和互动语气，用于文案改写、头脑风暴、视角对比和风格化输出。
 
-`openclaw-16mbti` 不是性格测试工具，也不是心理诊断或招聘筛选工具。它的目标是把 16 种 MBTI 风格抽象成可调用的角色包，让 AI 在同一任务上切换表达方式、关注重点和行动偏好。
+## 项目定位
 
-## 功能概述
+- 面向提示词风格切换与角色化输出
+- 支持单人格输出、自动推荐和多人格对比
+- 不用于心理诊断、招聘筛选或临床用途
 
-- 支持 16 种人格视角的单人格输出
-- 支持无指定人格时的自动推荐模式
-- 支持两种及以上人格的对比分析模式
-- 内置非临床诊断、非招聘筛选的伦理边界
-- 提供示例、测试口径和机读索引文件，方便二次扩展
+## 功能概览
+
+- 16 种人格风格配置
+- 自动推荐合适人格视角
+- 多人格对比分析
+- 机器可读的 YAML / JSON 配置
+- 配套示例、测试口径和开发说明
+
+## 推荐入口
+
+- [SKILL.md](./SKILL.md)
+- [profiles/](./profiles/)
+- [examples.md](./examples.md)
+- [tests.md](./tests.md)
+- [docs/dev/](./docs/dev/)
+
+## 目录结构
+
+```text
+openclaw-16mbti-github-release/
+├─ SKILL.md
+├─ profiles/                     # 各人格的单独配置文档
+├─ 03_personality_profiles.yaml
+├─ 03_personality_profiles.json
+├─ examples.md
+├─ tests.md
+├─ changelog.md
+└─ docs/dev/                     # 开发与发布说明
+```
 
 ## 适用场景
 
-- 文案改写与沟通风格切换
-- 方案评审与风险视角对比
-- 头脑风暴与创意发散
-- 团队沟通、安抚、组织与推进类任务
+- 文案风格切换
+- 同一议题的多视角分析
+- 团队角色模拟
+- 创意讨论与表达方式实验
 
-## 项目结构
+## 安装思路
 
-```text
-openclaw-16mbti/
-├── SKILL.md
-├── README.md
-├── changelog.md
-├── examples.md
-├── tests.md
-├── 03_personality_profiles.yaml
-├── 03_personality_profiles.json
-├── profiles/
-│   ├── INTJ.md
-│   ├── ENFP.md
-│   └── ...
-└── docs/
-    └── dev/
-```
+1. 阅读 [SKILL.md](./SKILL.md)
+2. 将仓库放入你的技能目录或按你的工作流引入
+3. 结合 `profiles/` 和 `03_personality_profiles.*` 做二次扩展
 
-## 安装方式
+## 边界说明
 
-1. 将项目目录复制到本地 OpenClaw `skills/` 目录下。
-2. 保持目录名为 `openclaw-16mbti`。
-3. 在 OpenClaw 环境中执行校验。
-
-示例：
-
-```powershell
-Copy-Item . "$env:USERPROFILE\\.openclaw\\workspace\\skills\\openclaw-16mbti" -Recurse -Force
-openclaw skills info openclaw-16mbti
-openclaw skills check
-```
-
-## 配置方式
-
-本项目默认不需要 API Key、数据库、Cookie 或 `.env` 配置。
-
-如果需要自定义人格内容或路由信息，可按以下方式调整：
-
-- 修改 `profiles/*.md` 中的人格定义
-- 修改 `03_personality_profiles.yaml`
-- 如有外部流程依赖 JSON 索引，可同步使用 `03_personality_profiles.json`
-
-## 使用方法
-
-单人格模式：
-
-```text
-用 ESTJ 的风格帮我改写这封延期催办邮件。
-```
-
-自动推荐模式：
-
-```text
-我这份商业计划书太冷了，请帮我推荐两种更适合做故事化表达的人格视角。
-```
-
-对比模式：
-
-```text
-分别用 INTJ 和 ESFJ 的视角审视这套团队重组方案。
-```
-
-更多可直接复用的提示语见 `examples.md`。
-
-## 需要用户自行填写的配置项
-
-当前版本没有必须手填的敏感配置项。
-
-如需做私有化扩展，可自行维护：
-
-- 新增人格文件
-- 自定义推荐逻辑
-- 本地路由脚本或上层工作流接入
-
-## 注意事项
-
-- 本项目不能用于心理健康诊断、疾病判断或治疗建议。
-- 本项目不能用于招聘筛选、裁员决策或能力评级。
-- 项目依赖 OpenClaw 的 Skill 加载能力，不是独立 Web 应用。
-- `docs/dev/` 中保留了开发阶段文档，便于人工审查，但不属于运行入口。
-
-## 后续可扩展方向
-
-- 增加更多人格体系或职业角色体系
-- 为推荐模式补充更细的任务路由规则
-- 增加多语言人格包
-- 为 OpenClaw 前端补充截图、GIF 和演示素材
-
-## 许可证说明
-
-本发布版默认采用 MIT License，详见 `LICENSE`。
+- 本仓库用于风格化表达与任务视角切换
+- 不能把输出当作人格测评、心理咨询或筛选结论
+- 如果你要在生产环境中使用，请自行增加审核与安全约束
